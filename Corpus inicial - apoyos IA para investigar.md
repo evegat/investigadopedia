@@ -3,7 +3,7 @@ tipo: corpus
 estado: activo
 prioridad_categoria: reputacion
 activo_legado: conocimiento
-actualizado: 2026-06-15
+actualizado: 2026-11-04
 ---
 
 # Corpus inicial - apoyos IA para investigar
@@ -31,6 +31,7 @@ Cada ficha distingue:
 | Litmaps | mapa literatura | literatura | Visualizacion, monitoreo y colaboracion | Mantener vigilancia bibliografica | Sobrevalorar novedades | Registrar criterio de inclusion | Modulo de vigilancia |
 | NotebookLM | cuaderno con fuentes | literatura, escritura | Trabaja sobre fuentes cargadas por usuario | Sintesis sobre corpus cerrado | Si el corpus es malo, la respuesta tambien | Curar fuentes antes de consultar | Posible integracion futura |
 | Open Deep Research | repo open source | literatura | Agente simple de investigacion iterativa con busqueda web | Transparencia educativa por codigo pequeno | Calidad depende de buscadores/modelos | Usar como referencia didactica, no como autoridad | Referencia tecnica |
+| Paperclip Datasets (`gxl.ai`) | motor literatura-a-dataset / CLI / MCP | literatura, datos, auditoria | Extrae tablas estructuradas desde +3,4M papers, ensayos y regulaciones (ej. `gxl-ai/paperclip-half-life` con 19.952 registros en 3.270 papers PMC) | Esquema dual (valor normalizado + valor literal de fuente + dispersion), enlace celda-a-pasaje y memoria metodologica autogenerada | Tratar extraccion automatizada como verdad sin auditar casos borde | Prohibir promedios forzados de rangos y exigir columna literal junto al dato normalizado | Benchmark de extraccion y esquema |
 
 ## Glosario hispanoamericano inicial
 
@@ -43,4 +44,7 @@ Cada ficha distingue:
 | human-in-the-loop | validacion humana situada | No basta "humano en el loop"; debe decidir con criterio |
 | cognitive offloading | delegacion cognitiva | Riesgo central cuando IA reemplaza juicio |
 | provenance | trazabilidad de fuentes y decisiones | Debe registrar origen, estado y verificacion |
+| literature-to-dataset | extraccion estructurada de literatura a dataset | Exigir siempre vinculo al pasaje fuente |
+| source-facing value | valor literal de fuente | Conservar en paralelo al valor normalizado sin promediar rangos |
+
 

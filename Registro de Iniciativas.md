@@ -3,7 +3,7 @@ tipo: registro
 estado: activo
 prioridad_categoria: reputacion
 activo_legado: conocimiento
-actualizado: 2026-06-15
+actualizado: 2026-12-12
 referencia_externa:
 ---
 
@@ -131,4 +131,89 @@ El autor propone la técnica de *la ruta del universo de identificadores* (*iden
 - [x] Creado skill local desacoplado en `3 - SistemaMyworld/Skills/investigadopedia/regional-literature-harvest`.
 - [x] Verificada ejecución del script `regional_harvest.py` con descarga exitosa de corpus en formato JSONL atómico.
 - [ ] Incorporar el patrón metodológico en el borrador del Paper vivo de Investigadopedia.
+
+---
+
+## 2026-11-04 - Paperclip Datasets & All-Route Terminal Half-Life (GXL)
+
+**Fuentes:**
+- Blog / Arquitectura: [Introducing Paperclip Datasets](https://gxl.ai/blog/introducing-paperclip-datasets/)
+- Catálogo interactivo: [paperclip.gxl.ai/datasets](https://paperclip.gxl.ai/datasets)
+- Dataset benchmark (Hugging Face): [gxl-ai/paperclip-half-life](https://huggingface.co/datasets/gxl-ai/paperclip-half-life)
+
+**Tipo:** motor de extracción literatura-a-dataset / CLI & servidor MCP / benchmark abierto  
+**Estado:** recurso curado (referente metodológico y de diseño de esquemas)  
+**Relación con Investigadopedia:** estándar de referencia para extracción estructurada desde literatura científica con trazabilidad celda-a-pasaje, preservación de incertidumbre textual sin promedios forzados y generación automática de sección de *Métodos*.
+
+### Hecho observado
+
+Paperclip Datasets (desarrollado por GXL — Generative Expert Labs) transforma literatura científica dispersa, registros de ensayos clínicos, patentes y documentos regulatorios en datasets tabulares de alta densidad mediante instrucciones en lenguaje natural o vía CLI (`paperclip dataset` / `paperclip datasets`) y servidor MCP.
+
+1. **Corpus multi-fuente:** Consulta e integra más de 3,4 millones de artículos a texto completo (PubMed Central, bioRxiv, medRxiv, arXiv), registros de ensayos clínicos (ClinicalTrials.gov, EU, ISRCTN), agencias regulatorias (FDA, EMA, PMDA), patentes y bases biológicas (UniProt, PDB, ChEMBL).
+2. **Anclaje celda-a-pasaje (*Evidence Grounding*):** Cada celda generada enlaza directamente al pasaje y palabras exactas del documento fuente; los campos calculados exponen explícitamente su aritmética subyacente.
+3. **Sección de métodos autogenerada:** Al concluir la compilación de un dataset, el sistema redacta automáticamente la documentación metodológica detallando fuentes consultadas, filtros y reglas de validación para garantizar reproducibilidad.
+4. **Benchmark `gxl-ai/paperclip-half-life`:** Publicado en Hugging Face (`data/all_route_half_life_release.csv`) con **19.952 observaciones** de vida media farmacocinética terminal extraídas de **3.270 artículos de PubMed Central** (10.002 vía oral, 7.705 intravenosa, 820 subcutánea y 1.425 otras vías).
+5. **Esquema dual de 14 columnas:** Cada fila representa una observación específica por *artículo + analito + régimen + cohorte + ocasión farmacocinética + estadístico*. El diseño separa estrictamente el valor numérico normalizado en horas (`value_hours`) del valor literal reportado en la fuente y su dispersión/incertidumbre textual, absteniéndose de promediar rangos artificialmente o fabricar estimaciones puntuales.
+
+### Lectura para Investigadopedia
+
+- **Esquema dual (Normalizado vs. Literal de fuente):** Aporta un patrón directamente transferible a nuestros catastros y revisiones sistemáticas (como ChileCompra, ordenanzas municipales o literatura regional): toda tabla extraída con asistencia de IA debe mantener a la par la columna cuantitativa normalizada y la columna con el texto exacto e intervalo original.
+- **Regla de no-fabricación de estimaciones puntuales:** Coincide con la regla de honestidad epistémica de Investigadopedia (tolerancia cero a promediar rangos arbitrariamente o imputar valores sin declararlo).
+- **Deduplicación contextual multi-atributo:** No elimina filas solo porque compartan un número idéntico; adjudica duplicados verificando la tupla completa (*fuente, analito/objeto, régimen/contexto, cohorte y tipo de estadístico*).
+
+### Traducción hispana
+
+- *Literature-to-dataset extraction* -> **Extracción estructurada de literatura a dataset**.
+- *Cell-level evidence grounding* -> **Anclaje de evidencia celda a fuente**.
+- *Source-facing value vs. Normalized value* -> **Valor literal de fuente vs. Valor normalizado**.
+- *Automated methods section* -> **Memoria metodológica autogenerada**.
+- *Duplicate adjudication* -> **Adjudicación contextual de duplicados**.
+
+### Decisiones pendientes
+
+- [ ] Adoptar el patrón de **esquema dual (valor normalizado + valor literal de fuente + dispersión)** en los extractores de corpus de Investigadopedia.
+- [ ] Incorporar la generación automática de **Memoria Metodológica** al cerrar cada ejecución de cosecha/extracción en `core/investigadopedia/`.
+
+---
+
+## 2026-12-12 - journal-fit-proposal (Ian Scott Kinney / ARCHON)
+
+**Fuente:** Ian Scott Kinney (*Built with ARCHON*), paquete `journal-fit-proposal.zip` archivado en `inbox/journal-fit-proposal/`  
+**Tipo:** skill agéntica portable / scripts Python stdlib (OpenAlex + Crossref) / plantilla LaTeX editorial  
+**Estado:** recurso curado y verificado (selftest bibliográfico aprobado en vivo)  
+**Relación con Investigadopedia:** extensión directa del módulo *Dónde Publicar* y del Catálogo de Habilidades, aportando verificación real de DOIs contra Crossref, métricas vía OpenAlex y disciplina BTVER/R (constructor ≠ verificador con defectos sembrados).
+
+### Hecho observado
+
+El paquete `journal-fit-proposal` convierte un manuscrito terminado en un brief editorial de 2 páginas en LaTeX/PDF (blanco y negro, voz impersonal) mediante 5 fases con gates independientes:
+1. **P0 (Freeze SSOT):** extrae hechos literales del manuscrito (título, área, diseño, $N$, estimador, hallazgos exactos, limitaciones y revistas citadas).
+2. **P1 (Target journals):** consulta métricas vía `scripts/openalex_journals.py` (sin API key), contrasta cuartiles, estado de indexación, límite de palabras y APC desde fuentes oficiales (marcando `[VERIFY]` si no se confirma) y puntúa *Fit / Reach / Realism* (1–5).
+3. **P2 (Bibliography):** selecciona 3 artículos recientes por revista y los valida contra Crossref con `scripts/verify_refs.py` / `scripts/verify_refs_full.py` (resolviendo DOI, título, autor, año y revista).
+4. **P3 (Draft):** rellena `template.tex` en voz neutral sin pronombres personales ni adornos.
+5. **P4 (Render):** compila a PDF y audita el archivo renderizado con `scripts/render_check.py` (exactamente 2 páginas, sin placeholders ni `[VERIFY]`).
+
+Verificación ejecutada el 2026-12-12 sobre `selftest/planted_refs.json`: `real-1` PASS (`t1.00 c1.00`), `real-2` PASS (`t1.00 c1.00`), `FABRICATED` NOT_FOUND (`t0.00 c0.00`).
+
+### Lectura para Investigadopedia
+
+- Cierra una brecha real del módulo *Dónde Publicar*: pasar de una recomendación léxica inicial a un informe auditable de postulación con citas verificadas en vivo contra Crossref y métricas trazables.
+- El principio de demostrar el fallo del gate con un defecto sembrado (`selftest/planted_refs.json`) fortalece la cultura de verificación epistémica de Investigadopedia.
+- Para uso iberoamericano conviene adaptar la fase P1 para incluir explícitamente criterios de Acceso Abierto Diamante (SciELO, Redalyc, Latindex 2.0) junto con OpenAlex/Scopus/WoS.
+
+### Traducción hispana
+
+- *Journal-fit proposal* -> **Informe de encaje editorial y selección de revistas**.
+- *Freeze the SSOT* -> **Congelamiento de la ficha factual del manuscrito**.
+- *Builder ≠ Verifier (BTVER/R)* -> **Separación entre redacción y verificación independiente**.
+- *Fail-path demonstrated* -> **Validación de control mediante defecto sembrado**.
+- *Reviewer pressure points* -> **Puntos de fricción previsibles en arbitraje**.
+
+### Decisiones pendientes
+
+- [x] Curar como Ficha 5 en `Curaduria de Investigacion Hispanohablante.md` y enlazar en `00 - Home.md`.
+- [x] Incorporar entrada al Catálogo de Habilidades en `web/app.js`.
+- [x] Conectar `verify_refs.py` (Crossref DOI resolver) en `core/investigadopedia/` (`core/investigadopedia/harvest/crossref.py` + subcomando CLI `verify-refs`, 8 tests offline + selftest live PASS; en `00 - Home.md` queda pendiente solo arXiv para cerrar `c01e1003a3`).
+- [ ] Evaluar adaptación de `template.tex` a español hispanoamericano para generar briefs de postulación Diamante/regional.
+
+
 

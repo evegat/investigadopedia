@@ -12,6 +12,7 @@ from pathlib import Path
 from .harvest.redalyc import search_redalyc
 from .harvest.scielo import search_scielo_by_issns
 from .harvest.openalex import iterate_openalex_works
+from .harvest.crossref import verify_reference, verify_references_batch
 from .screen.dedup import merge_jsonl_files
 from .screen.partition import partition_corpus
 from .screen.jev import JevClassifier
@@ -178,6 +179,39 @@ def handle_match(args):
         print(f"\n[+] Reporte completo guardado en: {args.out}")
 
 
+def handle_verify_refs(args):
+    if args.doi:
+        res = verify_reference({"id": args.doi, "doi": args.doi})
+        results = [res]
+    elif args.input:
+        in_path = Path(args.input)
+        if not in_path.exists():
+            print(f"[!] Archivo no encontrado: {args.input}", file=sys.stderr)
+            sys.exit(1)
+        refs = json.loads(in_path.read_text(encoding="utf-8"))
+        results = verify_references_batch(refs, delay_seconds=args.delay)
+    else:
+        print("[!] Debe proporcionar --input <refs.json> o --doi <doi>.", file=sys.stderr)
+        sys.exit(1)
+
+    for r in results:
+        label = (str(r.get("id") or r.get("doi") or ""))[:34]
+        t_ov = r.get("title_overlap") or 0.0
+        c_ov = r.get("container_overlap") or 0.0
+        title = (r.get("cr_title") or "")[:52]
+        print(f"{r.get('verdict', 'ERROR'):<9} {label:<34} t{t_ov:.2f} c{c_ov:.2f}  {title}")
+
+    if args.out:
+        out_path = Path(args.out)
+        out_path.parent.mkdir(parents=True, exist_ok=True)
+        out_path.write_text(json.dumps(results, indent=2, ensure_ascii=False), encoding="utf-8")
+        print(f"[+] Veredictos guardados en: {args.out}")
+
+    failed = [r for r in results if r.get("verdict") != "PASS"]
+    if args.strict and failed:
+        sys.exit(2)
+
+
 def main():
     parser = argparse.ArgumentParser(prog="investigadopedia", description="Investigadopedia Autonomous Research Toolkit")
     subparsers = parser.add_subparsers(dest="command", required=True)
@@ -230,6 +264,15 @@ def main():
     p_match.add_argument("--live-authors", action="store_true", help="Consultar OpenAlex en vivo para extraer autores y revisores recientes en esas revistas")
     p_match.add_argument("--out", help="Ruta de salida para guardar reporte Markdown")
     p_match.set_defaults(func=handle_match)
+
+    # Verify Refs (Crossref DOI Resolver)
+    p_vrefs = subparsers.add_parser("verify-refs", help="Verificación de DOIs y citas contra Crossref sin API key")
+    p_vrefs.add_argument("--input", help="Ruta a archivo JSON con lista de referencias")
+    p_vrefs.add_argument("--doi", help="Resolver un único DOI directamente")
+    p_vrefs.add_argument("--out", help="Ruta JSON de salida para guardar veredictos y citas")
+    p_vrefs.add_argument("--delay", type=float, default=0.25, help="Pausa en segundos entre consultas Crossref")
+    p_vrefs.add_argument("--strict", action="store_true", help="Salir con código 2 si alguna referencia no obtiene PASS")
+    p_vrefs.set_defaults(func=handle_verify_refs)
 
     args = parser.parse_args()
     args.func(args)

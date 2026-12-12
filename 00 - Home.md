@@ -2,7 +2,7 @@
 tipo: proyecto
 codigo: EDI001
 subtipo: paper
-estado: movimiento
+estado: pausa
 prioridad_categoria: reputacion
 activo_legado: conocimiento
 portafolio:
@@ -12,7 +12,7 @@ personas:
 proximo_paso: "Levantar y curar fuentes sobre investigacion asistida por IA, partiendo por Feynman, y traducir sus patrones a lenguaje hispanoamericano"
 criterio_terminado: "Biblioteca curada con fichas de fuentes, conceptos acunados, traduccion/adaptacion hispana y patrones reutilizables para Investigadopedia"
 fecha_limite:
-actualizado: 2026-10-06
+actualizado: 2026-12-12
 url_produccion: "https://investigadopedia.evegat.cl"
 repositorio: "https://github.com/evegat/investigadopedia"
 referencia_externa: "2 - Project/EDI001 - Investigadopedia/PRD Investigadopedia.md"
@@ -51,9 +51,13 @@ La curaduría no debe ser traducción literal. Cada fuente se procesa en cuatro 
 3. **Cómo se dice en lenguaje hispano**: traducción conceptual, no calco.
 4. **Cómo entra a Investigadopedia**: benchmark, módulo, prompt, ficha, taller o descarte.
 
-## Fuente semilla
+## Fuentes semilla y recursos curados
 
 - [[Registro de Iniciativas#2026-06-15 - Feynman CLI|Feynman CLI]]: agente open source de investigación. Sirve como primer benchmark para separar búsqueda, revisión, auditoría, escritura y verificación.
+- [[Curaduria de Investigacion Hispanohablante#Ficha 2: Pauta de Arbitraje Editorial y Revisión Crítica de Papers (Dra. Naureen Aleem, 2026)|Pauta de Arbitraje Editorial (Dra. Naureen Aleem, 2026)]]: rúbrica de 7 dimensiones para arbitraje simulado de manuscritos.
+- [[Curaduria de Investigacion Hispanohablante#Ficha 3: Cosecha de Literatura Regional SciELO y Redalyc (Ian Scott Kinney, 2026)|Regional Literature Harvest (SciELO y Redalyc vía OpenAlex, Kinney 2026)]]: arquitectura para búsqueda booleana regional sin sesgo de citación anglocéntrico.
+- [[Curaduria de Investigacion Hispanohablante#Ficha 4: Extracción de Literatura a Datasets con Trazabilidad Celda-a-Pasaje (Paperclip Datasets — GXL, 2026)|Paperclip Datasets & All-Route Terminal Half-Life (GXL, 2026)]]: referente de extracción estructurada literatura-a-dataset ([paperclip.gxl.ai/datasets](https://paperclip.gxl.ai/datasets), [blog](https://gxl.ai/blog/introducing-paperclip-datasets/) y benchmark en Hugging Face [`gxl-ai/paperclip-half-life`](https://huggingface.co/datasets/gxl-ai/paperclip-half-life)) con esquema dual (valor normalizado vs. valor literal de fuente), anclaje celda-a-pasaje y memoria metodológica autogenerada.
+- [[Curaduria de Investigacion Hispanohablante#Ficha 5: Propuesta de Encaje Editorial y Selección de Revistas (`journal-fit-proposal` — Ian Scott Kinney / ARCHON, 2026)|Journal-Fit Proposal (Ian Scott Kinney / ARCHON, 2026)]]: skill portable (`inbox/journal-fit-proposal/`) para generar informes de encaje editorial de 2 páginas con 3 revistas objetivo, métricas verificadas vía OpenAlex, 3 referencias por revista validadas en Crossref (con selftest de DOI fabricado verificado en vivo) y separación estricta constructor/verificador.
 
 ## Estudio de Mercado y Soluciones Existentes (Buy vs. Build)
 *   **Asistentes de Búsqueda y Síntesis (Elicit, Consensus, SciSpace, ChatPDF)**: Enfocadas en automatizar la búsqueda bibliográfica, extraer resúmenes de PDFs o redactar fragmentos de texto. Tienen el riesgo de inducir alucinaciones, dependencia del usuario y pérdida de juicio metodológico experto.

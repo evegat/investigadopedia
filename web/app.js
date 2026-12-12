@@ -618,6 +618,34 @@ Para cada exclusión, genera un código normalizado de descarte (ej: EXC-01: No 
 Adicionalmente, genera la plantilla de tabla para alimentar el diagrama de flujo PRISMA 2020 (Identificación, Cribado, Idoneidad e Inclusión).`
   },
   {
+    id: "journal-fit-proposal",
+    category: "methods",
+    categoryLabel: "Habilidad y Método",
+    badgeColor: "bg-teal-50 text-teal-700 border-teal-200",
+    type: "Protocolo Editorial",
+    title: "Informe de Encaje Editorial (Journal-Fit)",
+    icon: "fa-book-journal-whills",
+    shortDesc: "Evalúa un manuscrito terminado y selecciona 3 revistas objetivo con métricas trazables, citas verificadas vía Crossref y plan de postulación.",
+    fullDesc: "Adaptación hispanoamericana del método journal-fit-proposal (Ian Scott Kinney / ARCHON). Opera en 5 fases auditables con separación estricta entre redacción y verificación: congela los hechos literales del manuscrito (SSOT), evalúa revistas candidatas (incluyendo Acceso Abierto Diamante, SciELO, Redalyc, Latindex 2.0 y métricas OpenAlex), exige verificación real de DOIs contra Crossref y prohíbe inventar cuartiles, límites de palabras o referencias (todo dato no confirmado se marca [VERIFY]).",
+    tags: ["Dónde Publicar", "OpenAlex", "Crossref", "Encaje Editorial", "Acceso Abierto Diamante"],
+    actionType: "prompt",
+    author: "Ian Scott Kinney / Adaptación Investigadopedia",
+    promptText: `Actúa como un Analista Editorial Científico riguroso. Redacta en voz neutral e impersonal (refiérete solo al estudio, al manuscrito o al trabajo; nunca uses "tú", "nosotros" ni "los autores").
+
+Tu tarea es construir un Informe de Encaje Editorial en 4 fases verificables para el siguiente manuscrito:
+[PEGA AQUÍ TÍTULO, RESUMEN, MÉTODO, HALLAZGOS PRINCIPALES Y REVISTAS CITADAS]
+
+Reglas inquebrantables:
+- Nunca inventes métricas, cuartiles, límites de palabras, APC ni DOIs. Todo dato no confirmado en fuente oficial debe marcarse explícitamente como [VERIFY].
+- Prioriza pertinencia temática y metodológica; incluye opciones de Acceso Abierto Diamante (SciELO, Redalyc, Latindex 2.0) junto con indexación internacional (OpenAlex/Scopus/WoS) según el alcance del estudio.
+
+Entrega:
+1. Ficha factual congelada (SSOT): título, disciplina, diseño, muestra (N), técnica/estimador, hallazgos exactos, contribución declarada y limitaciones.
+2. Ranking de 3 revistas objetivo evaluadas en Ajuste / Alcance / Realismo (1 a 5), indicando indexación, modelo de acceso (Diamante/APC), límite de palabras [o VERIFY] y justificación de encaje.
+3. Tres referencias recientes pertinentes por cada revista objetivo (marcando cada DOI para validación obligatoria contra Crossref antes de usar).
+4. Lectura de factibilidad (enfoque necesario, contribución sugerida y puntos de fricción previsibles en arbitraje) y plan de trabajo en 3 pasos antes de la postulación.`
+  },
+  {
     id: "socratic-tutor",
     category: "tutoring",
     categoryLabel: "Prompts y Tutores",
